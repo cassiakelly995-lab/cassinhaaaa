@@ -1,0 +1,1283 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cassinha Pro ✨</title>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@700;900&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* ===== THEME SYSTEM ===== */
+:root {
+  --bg: #fdf4ff;
+  --surface: #fff;
+  --surface2: #faf0ff;
+  --border: #edd5ff;
+  --accent: #c026d3;
+  --accent2: #7c3aed;
+  --accent3: #06b6d4;
+  --accent-rgb: 192,38,211;
+  --text: #1e0a2e;
+  --text-muted: #9370ab;
+  --shadow: rgba(192,38,211,0.12);
+  --user-bubble: linear-gradient(135deg,#c026d3,#7c3aed);
+  --cassinha-bubble: #fff;
+}
+[data-theme="ocean"] {
+  --bg: #f0f9ff; --surface: #fff; --surface2: #e0f2fe; --border: #bae6fd;
+  --accent: #0284c7; --accent2: #0891b2; --accent3: #10b981;
+  --accent-rgb: 2,132,199; --text: #0c1a2e; --text-muted: #5b87a0;
+  --shadow: rgba(2,132,199,0.12); --user-bubble: linear-gradient(135deg,#0284c7,#0891b2);
+}
+[data-theme="sunset"] {
+  --bg: #fff7ed; --surface: #fff; --surface2: #fef3c7; --border: #fed7aa;
+  --accent: #ea580c; --accent2: #dc2626; --accent3: #d97706;
+  --accent-rgb: 234,88,12; --text: #1c0a00; --text-muted: #9a6048;
+  --shadow: rgba(234,88,12,0.12); --user-bubble: linear-gradient(135deg,#ea580c,#dc2626);
+}
+[data-theme="forest"] {
+  --bg: #f0fdf4; --surface: #fff; --surface2: #dcfce7; --border: #bbf7d0;
+  --accent: #16a34a; --accent2: #0d9488; --accent3: #65a30d;
+  --accent-rgb: 22,163,74; --text: #052e16; --text-muted: #4f7a5a;
+  --shadow: rgba(22,163,74,0.12); --user-bubble: linear-gradient(135deg,#16a34a,#0d9488);
+}
+[data-theme="night"] {
+  --bg: #0f0f1a; --surface: #1a1a2e; --surface2: #16213e; --border: #2a2a4a;
+  --accent: #818cf8; --accent2: #a78bfa; --accent3: #34d399;
+  --accent-rgb: 129,140,248; --text: #e2e8f0; --text-muted: #64748b;
+  --shadow: rgba(129,140,248,0.12); --user-bubble: linear-gradient(135deg,#818cf8,#a78bfa);
+  --cassinha-bubble: #1a1a2e;
+}
+[data-theme="rose"] {
+  --bg: #fff1f2; --surface: #fff; --surface2: #ffe4e6; --border: #fecdd3;
+  --accent: #e11d48; --accent2: #be185d; --accent3: #f59e0b;
+  --accent-rgb: 225,29,72; --text: #1c0010; --text-muted: #9f4060;
+  --shadow: rgba(225,29,72,0.12); --user-bubble: linear-gradient(135deg,#e11d48,#be185d);
+}
+
+* { margin:0; padding:0; box-sizing:border-box; }
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  transition: background 0.4s, color 0.4s;
+}
+
+body::before {
+  content:'';
+  position:fixed;
+  inset:0;
+  background:
+    radial-gradient(ellipse 60% 40% at 90% 5%, rgba(var(--accent-rgb),0.1) 0%,transparent 60%),
+    radial-gradient(ellipse 50% 40% at 5% 95%, rgba(var(--accent-rgb),0.07) 0%,transparent 55%);
+  pointer-events:none;
+  z-index:0;
+  transition: background 0.4s;
+}
+
+/* ===== HEADER ===== */
+header {
+  position:relative; z-index:20;
+  display:flex; align-items:center; justify-content:space-between;
+  padding:12px 20px;
+  border-bottom:2px solid var(--border);
+  background:rgba(var(--bg,253,244,255),0.9);
+  backdrop-filter:blur(20px);
+  transition: all 0.3s;
+}
+
+.logo { display:flex; align-items:center; gap:10px; }
+
+.logo-face {
+  width:40px; height:40px; border-radius:50%;
+  background: var(--user-bubble);
+  display:flex; align-items:center; justify-content:center;
+  font-size:20px;
+  box-shadow:0 4px 16px var(--shadow);
+  animation:logoPulse 3s ease-in-out infinite;
+}
+@keyframes logoPulse {
+  0%,100%{box-shadow:0 4px 16px var(--shadow);}
+  50%{box-shadow:0 4px 28px var(--shadow), 0 0 0 4px rgba(var(--accent-rgb),0.08);}
+}
+
+.logo-name {
+  font-family:'Fraunces',serif; font-weight:900; font-size:22px;
+  background: var(--user-bubble);
+  -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+}
+
+.logo-badge {
+  font-size:10px; font-weight:700; letter-spacing:0.08em;
+  background: var(--user-bubble);
+  color:white; padding:2px 7px; border-radius:10px;
+  margin-left:2px; opacity:0.9;
+}
+
+.header-right { display:flex; align-items:center; gap:8px; }
+
+/* Memory indicator */
+.mem-pill {
+  display:flex; align-items:center; gap:5px;
+  font-size:11px; font-weight:600; color:var(--accent3);
+  background:rgba(var(--accent-rgb),0.06);
+  border:1px solid var(--border);
+  padding:4px 10px; border-radius:20px;
+  cursor:pointer; transition:all 0.2s;
+}
+.mem-pill:hover { background:rgba(var(--accent-rgb),0.12); }
+.mem-dot { width:6px;height:6px;border-radius:50%;background:var(--accent3);animation:blink 2s infinite; }
+@keyframes blink{0%,100%{opacity:1;}50%{opacity:0.3;}}
+
+.icon-btn {
+  width:34px;height:34px;border-radius:10px;
+  border:2px solid var(--border); background:var(--surface);
+  cursor:pointer; display:flex;align-items:center;justify-content:center;
+  font-size:16px; transition:all 0.2s; color:var(--text-muted);
+}
+.icon-btn:hover { border-color:var(--accent); color:var(--accent); transform:scale(1.05); }
+
+/* ===== TABS ===== */
+.tab-bar {
+  position:relative; z-index:10;
+  display:flex; gap:0; padding:0 20px;
+  border-bottom:2px solid var(--border);
+  background:rgba(var(--bg,253,244,255),0.7);
+  backdrop-filter:blur(10px);
+  overflow-x:auto; scrollbar-width:none;
+}
+.tab-bar::-webkit-scrollbar{display:none;}
+
+.tab {
+  padding:11px 16px; border:none; background:transparent;
+  color:var(--text-muted); font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px; font-weight:700; cursor:pointer;
+  border-bottom:2px solid transparent; margin-bottom:-2px;
+  transition:all 0.2s; display:flex;align-items:center;gap:5px;
+  white-space:nowrap;
+}
+.tab.active { color:var(--accent); border-bottom-color:var(--accent); }
+.tab:hover:not(.active){ color:var(--text); }
+
+/* ===== PANELS ===== */
+.content { flex:1; overflow:hidden; display:flex; flex-direction:column; position:relative; z-index:1; }
+.tab-panel { display:none; flex:1; flex-direction:column; overflow:hidden; }
+.tab-panel.active { display:flex; }
+
+/* ===== CHAT ===== */
+.chat-area {
+  flex:1; overflow-y:auto; padding:20px;
+  display:flex; flex-direction:column; gap:14px;
+  scrollbar-width:thin; scrollbar-color:var(--border) transparent;
+}
+.chat-area::-webkit-scrollbar{width:4px;}
+.chat-area::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+/* Welcome */
+.welcome {
+  display:flex;flex-direction:column;align-items:center;
+  justify-content:center;flex:1;text-align:center;
+  padding:30px 20px;gap:16px;animation:fadeUp 0.6s ease both;
+}
+.welcome-emoji{font-size:56px;animation:floatBounce 3s ease-in-out infinite;}
+@keyframes floatBounce{0%,100%{transform:translateY(0);}50%{transform:translateY(-10px);}}
+.welcome h1{
+  font-family:'Fraunces',serif;font-weight:900;font-size:30px;
+  background:var(--user-bubble);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+}
+.welcome p{color:var(--text-muted);font-size:14px;max-width:360px;line-height:1.7;}
+
+.suggestions{display:flex;flex-wrap:wrap;gap:7px;justify-content:center;max-width:500px;margin-top:6px;}
+.suggestion{
+  padding:7px 14px;border:2px solid var(--border);border-radius:20px;
+  background:var(--surface);color:var(--text-muted);font-size:12px;
+  cursor:pointer;transition:all 0.2s;font-family:'Plus Jakarta Sans',sans-serif;font-weight:600;
+  box-shadow:0 2px 6px var(--shadow);
+}
+.suggestion:hover{border-color:var(--accent);color:var(--accent);transform:translateY(-2px);}
+
+@keyframes fadeUp{from{opacity:0;transform:translateY(20px);}to{opacity:1;transform:translateY(0);}}
+
+/* Messages */
+.message{display:flex;gap:10px;animation:fadeUp 0.3s ease both;}
+.message.user{flex-direction:row-reverse;align-self:flex-end;}
+.message.cassinha{align-self:flex-start;}
+
+.msg-avatar{
+  width:32px;height:32px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-size:15px;flex-shrink:0;box-shadow:0 2px 8px var(--shadow);
+}
+.msg-avatar.cassinha-av{background:var(--user-bubble);}
+.msg-avatar.user-av{
+  background:var(--user-bubble);color:white;
+  font-weight:700;font-size:13px;font-family:'Fraunces',serif;
+}
+
+.msg-content{display:flex;flex-direction:column;max-width:560px;}
+.message.user .msg-content{align-items:flex-end;}
+
+.msg-bubble{
+  padding:11px 15px;border-radius:18px;
+  line-height:1.65;font-size:14px;font-weight:500;
+  box-shadow:0 2px 10px var(--shadow);
+}
+.message.user .msg-bubble{
+  background:var(--user-bubble);color:white;border-top-right-radius:4px;
+}
+.message.cassinha .msg-bubble{
+  background:var(--cassinha-bubble);border:2px solid var(--border);
+  border-top-left-radius:4px;color:var(--text);
+}
+
+.msg-bubble img{max-width:100%;border-radius:10px;margin-top:8px;display:block;}
+
+.msg-time{font-size:10px;color:var(--text-muted);margin-top:3px;padding:0 4px;font-weight:400;}
+.message.user .msg-time{text-align:right;}
+
+/* Typing */
+.typing{display:flex;gap:5px;align-items:center;padding:13px 15px;}
+.typing span{width:7px;height:7px;border-radius:50%;animation:dot 1.2s ease infinite;}
+.typing span:nth-child(1){background:var(--accent);}
+.typing span:nth-child(2){background:var(--accent2);animation-delay:0.2s;}
+.typing span:nth-child(3){background:var(--accent3);animation-delay:0.4s;}
+@keyframes dot{0%,80%,100%{transform:translateY(0);opacity:0.4;}40%{transform:translateY(-8px);opacity:1;}}
+
+/* Image in chat upload preview */
+.upload-preview{
+  display:flex;align-items:center;gap:8px;
+  background:rgba(var(--accent-rgb),0.06);
+  border:1px solid var(--border);border-radius:12px;
+  padding:8px 12px;margin-bottom:6px;
+}
+.upload-preview img{width:40px;height:40px;border-radius:8px;object-fit:cover;}
+.upload-preview span{font-size:12px;color:var(--text-muted);font-weight:600;flex:1;}
+.upload-preview button{
+  background:none;border:none;cursor:pointer;
+  color:var(--text-muted);font-size:16px;line-height:1;
+}
+
+/* ===== INPUT ===== */
+.input-area{
+  position:relative;z-index:10;
+  padding:12px 20px 16px;
+  border-top:2px solid var(--border);
+  background:rgba(var(--bg,253,244,255),0.9);
+  backdrop-filter:blur(20px);
+}
+.input-row{
+  display:flex;gap:8px;align-items:flex-end;
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:18px;padding:8px 12px;
+  transition:all 0.2s;box-shadow:0 2px 12px var(--shadow);
+}
+.input-row:focus-within{
+  border-color:var(--accent);
+  box-shadow:0 0 0 4px rgba(var(--accent-rgb),0.08);
+}
+#userInput{
+  flex:1;background:transparent;border:none;outline:none;
+  color:var(--text);font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:14px;font-weight:500;resize:none;
+  min-height:24px;max-height:120px;line-height:1.5;
+}
+#userInput::placeholder{color:var(--text-muted);font-weight:400;}
+
+.input-actions{display:flex;align-items:flex-end;gap:6px;}
+
+.action-btn{
+  width:34px;height:34px;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface2);
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  font-size:16px;transition:all 0.2s;flex-shrink:0;
+}
+.action-btn:hover{border-color:var(--accent);transform:scale(1.05);}
+.action-btn.recording{background:rgba(225,29,72,0.1);border-color:#e11d48;animation:recPulse 1s infinite;}
+@keyframes recPulse{0%,100%{box-shadow:0 0 0 0 rgba(225,29,72,0.3);}50%{box-shadow:0 0 0 6px rgba(225,29,72,0);}}
+
+.send-btn{
+  width:34px;height:34px;border-radius:10px;
+  background:var(--user-bubble);border:none;
+  cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:all 0.2s;flex-shrink:0;box-shadow:0 2px 8px var(--shadow);
+}
+.send-btn:hover{transform:scale(1.08);}
+.send-btn:active{transform:scale(0.95);}
+.send-btn:disabled{opacity:0.4;cursor:default;transform:none;}
+
+.input-hint{text-align:center;font-size:10px;color:var(--text-muted);margin-top:6px;font-weight:400;}
+
+/* ===== IMAGE TAB ===== */
+.image-panel{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:16px;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.image-panel::-webkit-scrollbar{width:4px;}
+.image-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.panel-title{
+  font-family:'Fraunces',serif;font-size:22px;font-weight:900;
+  background:var(--user-bubble);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  text-align:center;padding-top:10px;
+}
+.panel-sub{text-align:center;color:var(--text-muted);font-size:13px;margin-top:4px;}
+
+.chip-row{display:flex;gap:7px;flex-wrap:wrap;justify-content:center;}
+.chip{
+  padding:5px 12px;border:2px solid var(--border);border-radius:20px;
+  background:var(--surface);color:var(--text-muted);
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:11px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;box-shadow:0 1px 4px var(--shadow);
+}
+.chip.active{background:rgba(var(--accent-rgb),0.08);border-color:var(--accent);color:var(--accent);}
+.chip:hover:not(.active){border-color:var(--text-muted);color:var(--text);}
+
+.prompt-box{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:18px;padding:14px;
+  box-shadow:0 4px 16px var(--shadow);
+}
+.prompt-box textarea{
+  width:100%;background:transparent;border:none;outline:none;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:500;
+  color:var(--text);resize:none;min-height:65px;line-height:1.6;
+}
+.prompt-box textarea::placeholder{color:var(--text-muted);font-weight:400;}
+
+.prompt-footer{
+  display:flex;align-items:center;justify-content:space-between;
+  margin-top:10px;padding-top:10px;border-top:1px solid var(--border);gap:10px;
+}
+
+.qty-row{display:flex;align-items:center;gap:8px;}
+.qty-label{font-size:12px;color:var(--text-muted);font-weight:600;}
+.qty-btns{display:flex;gap:4px;}
+.qty-btn{
+  width:28px;height:28px;border-radius:8px;
+  border:2px solid var(--border);background:var(--surface2);
+  cursor:pointer;font-weight:700;font-size:14px;
+  color:var(--text-muted);transition:all 0.2s;
+}
+.qty-btn.active{border-color:var(--accent);color:var(--accent);background:rgba(var(--accent-rgb),0.08);}
+
+.gen-btn{
+  padding:9px 22px;border-radius:12px;
+  background:var(--user-bubble);border:none;color:white;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;
+  display:flex;align-items:center;gap:7px;
+  box-shadow:0 4px 14px var(--shadow);white-space:nowrap;
+}
+.gen-btn:hover{transform:translateY(-2px);box-shadow:0 6px 20px var(--shadow);}
+.gen-btn:disabled{opacity:0.5;cursor:default;transform:none;}
+
+/* Image results */
+.img-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;}
+.img-card{
+  border-radius:14px;overflow:hidden;border:2px solid var(--border);
+  background:var(--surface);box-shadow:0 4px 14px var(--shadow);
+  transition:transform 0.2s,box-shadow 0.2s;animation:fadeUp 0.4s ease both;
+}
+.img-card:hover{transform:translateY(-3px);box-shadow:0 8px 22px var(--shadow);}
+.img-card img{width:100%;display:block;aspect-ratio:1;object-fit:cover;}
+.img-card-foot{
+  padding:8px 10px;display:flex;align-items:center;justify-content:space-between;
+  border-top:1px solid var(--border);
+}
+.img-prompt-label{font-size:11px;color:var(--text-muted);flex:1;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-weight:500;}
+.dl-btn{
+  background:var(--user-bubble);border:none;border-radius:7px;
+  width:26px;height:26px;display:flex;align-items:center;justify-content:center;
+  cursor:pointer;color:white;font-size:12px;flex-shrink:0;margin-left:6px;
+  transition:all 0.2s;text-decoration:none;
+}
+.dl-btn:hover{transform:scale(1.1);}
+
+.skeleton{
+  width:100%;aspect-ratio:1;
+  background:linear-gradient(90deg,var(--surface2) 25%,var(--border) 50%,var(--surface2) 75%);
+  background-size:200% 100%;animation:shimmer 1.5s infinite;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:6px;
+  color:var(--text-muted);font-size:12px;font-weight:600;
+}
+.skeleton span{font-size:26px;}
+@keyframes shimmer{0%{background-position:-200% 0;}100%{background-position:200% 0;}}
+
+/* ===== HISTORY TAB ===== */
+.history-panel{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:12px;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.history-panel::-webkit-scrollbar{width:4px;}
+.history-panel::-webkit-scrollbar-thumb{background:var(--border);border-radius:2px;}
+
+.history-header{
+  display:flex;align-items:center;justify-content:space-between;
+  padding-top:8px;
+}
+.history-header h2{font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:var(--accent);}
+.clear-btn{
+  padding:6px 14px;border-radius:12px;border:2px solid var(--border);
+  background:var(--surface);color:var(--text-muted);
+  font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;
+  font-family:'Plus Jakarta Sans',sans-serif;
+}
+.clear-btn:hover{border-color:#e11d48;color:#e11d48;}
+
+.history-empty{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:12px;color:var(--text-muted);text-align:center;
+  font-size:14px;
+}
+.history-empty span{font-size:40px;}
+
+.hist-item{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:14px;padding:14px;cursor:pointer;
+  transition:all 0.2s;box-shadow:0 2px 8px var(--shadow);
+}
+.hist-item:hover{border-color:var(--accent);transform:translateX(3px);}
+.hist-date{font-size:10px;color:var(--text-muted);font-weight:700;margin-bottom:6px;letter-spacing:0.04em;}
+.hist-preview{font-size:13px;font-weight:600;color:var(--text);margin-bottom:4px;
+  overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;}
+.hist-count{font-size:11px;color:var(--text-muted);}
+
+/* ===== MEMORY TAB ===== */
+.memory-panel{
+  flex:1;overflow-y:auto;padding:20px;
+  display:flex;flex-direction:column;gap:14px;
+  scrollbar-width:thin;scrollbar-color:var(--border) transparent;
+}
+.memory-panel::-webkit-scrollbar{width:4px;}
+
+.mem-header{
+  display:flex;align-items:center;justify-content:space-between;padding-top:8px;
+}
+.mem-header h2{font-family:'Fraunces',serif;font-size:20px;font-weight:900;color:var(--accent);}
+
+.mem-card{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:14px;padding:14px;
+  box-shadow:0 2px 8px var(--shadow);animation:fadeUp 0.3s ease both;
+}
+.mem-card-top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;}
+.mem-card-text{font-size:13px;font-weight:600;color:var(--text);line-height:1.6;flex:1;}
+.mem-del{background:none;border:none;cursor:pointer;color:var(--text-muted);font-size:16px;transition:color 0.2s;flex-shrink:0;}
+.mem-del:hover{color:#e11d48;}
+.mem-date{font-size:10px;color:var(--text-muted);margin-top:6px;font-weight:500;}
+
+.add-mem-box{
+  background:var(--surface);border:2px dashed var(--border);
+  border-radius:14px;padding:14px;transition:border-color 0.2s;
+}
+.add-mem-box:focus-within{border-color:var(--accent);}
+.add-mem-box input{
+  width:100%;background:transparent;border:none;outline:none;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;
+  color:var(--text);
+}
+.add-mem-box input::placeholder{color:var(--text-muted);}
+.add-mem-foot{
+  display:flex;justify-content:flex-end;margin-top:10px;padding-top:8px;
+  border-top:1px solid var(--border);
+}
+.add-mem-btn{
+  padding:7px 16px;border-radius:10px;background:var(--user-bubble);
+  border:none;color:white;font-family:'Plus Jakarta Sans',sans-serif;
+  font-size:12px;font-weight:700;cursor:pointer;transition:all 0.2s;
+}
+.add-mem-btn:hover{transform:scale(1.04);}
+
+.mem-empty{
+  flex:1;display:flex;align-items:center;justify-content:center;
+  flex-direction:column;gap:10px;color:var(--text-muted);text-align:center;font-size:14px;
+}
+.mem-empty span{font-size:38px;}
+
+/* ===== SETTINGS MODAL ===== */
+.modal-overlay{
+  display:none;position:fixed;inset:0;
+  background:rgba(0,0,0,0.5);backdrop-filter:blur(6px);
+  z-index:100;align-items:center;justify-content:center;
+}
+.modal-overlay.open{display:flex;}
+.modal{
+  background:var(--surface);border:2px solid var(--border);
+  border-radius:24px;padding:24px;max-width:400px;width:90%;
+  box-shadow:0 20px 60px rgba(0,0,0,0.2);animation:fadeUp 0.3s ease both;
+}
+.modal-title{
+  font-family:'Fraunces',serif;font-weight:900;font-size:20px;
+  background:var(--user-bubble);-webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  margin-bottom:18px;
+}
+.modal-section{margin-bottom:16px;}
+.modal-label{font-size:11px;font-weight:700;color:var(--text-muted);letter-spacing:0.06em;margin-bottom:8px;text-transform:uppercase;}
+.theme-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;}
+.theme-opt{
+  padding:10px 8px;border-radius:12px;border:2px solid var(--border);
+  background:var(--surface2);cursor:pointer;text-align:center;
+  font-size:11px;font-weight:700;color:var(--text-muted);transition:all 0.2s;
+}
+.theme-opt.active{border-color:var(--accent);color:var(--accent);}
+.theme-opt:hover:not(.active){border-color:var(--text-muted);}
+.theme-swatch{width:100%;height:20px;border-radius:6px;margin-bottom:5px;}
+.modal-close{
+  width:100%;padding:10px;border-radius:12px;
+  background:var(--user-bubble);border:none;color:white;
+  font-family:'Plus Jakarta Sans',sans-serif;font-size:14px;font-weight:700;
+  cursor:pointer;transition:all 0.2s;margin-top:6px;
+}
+.modal-close:hover{opacity:0.9;}
+
+/* ===== VOICE INDICATOR ===== */
+.voice-bar{
+  display:none;align-items:center;gap:8px;justify-content:center;
+  padding:8px 20px;background:rgba(225,29,72,0.08);
+  border-top:1px solid rgba(225,29,72,0.2);
+}
+.voice-bar.show{display:flex;}
+.voice-bar span{font-size:12px;font-weight:700;color:#e11d48;}
+.voice-waves{display:flex;gap:3px;align-items:center;}
+.voice-waves div{
+  width:3px;background:#e11d48;border-radius:2px;
+  animation:wave 0.8s ease-in-out infinite;
+}
+.voice-waves div:nth-child(1){height:8px;animation-delay:0s;}
+.voice-waves div:nth-child(2){height:16px;animation-delay:0.1s;}
+.voice-waves div:nth-child(3){height:12px;animation-delay:0.2s;}
+.voice-waves div:nth-child(4){height:20px;animation-delay:0.3s;}
+.voice-waves div:nth-child(5){height:10px;animation-delay:0.4s;}
+@keyframes wave{0%,100%{transform:scaleY(1);}50%{transform:scaleY(0.4);}}
+
+@media(max-width:600px){
+  header{padding:10px 14px;}
+  .chat-area,.image-panel,.history-panel,.memory-panel{padding:14px;}
+  .input-area{padding:10px 14px 14px;}
+  .tab-bar{padding:0 14px;}
+  .tab{padding:9px 12px;font-size:11px;}
+  .welcome h1{font-size:24px;}
+  .img-grid{grid-template-columns:1fr 1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SETTINGS MODAL -->
+<div class="modal-overlay" id="settingsModal" onclick="if(event.target===this)closeSettings()">
+  <div class="modal">
+    <div class="modal-title">⚙️ Personalizar Cassinha</div>
+    <div class="modal-section">
+      <div class="modal-label">🎨 Tema de Cores</div>
+      <div class="theme-grid">
+        <div class="theme-opt active" onclick="setTheme('default',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#c026d3,#7c3aed)"></div>
+          Roxo
+        </div>
+        <div class="theme-opt" onclick="setTheme('ocean',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#0284c7,#0891b2)"></div>
+          Oceano
+        </div>
+        <div class="theme-opt" onclick="setTheme('sunset',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#ea580c,#dc2626)"></div>
+          Pôr do Sol
+        </div>
+        <div class="theme-opt" onclick="setTheme('forest',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#16a34a,#0d9488)"></div>
+          Floresta
+        </div>
+        <div class="theme-opt" onclick="setTheme('night',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#818cf8,#a78bfa)"></div>
+          Noite
+        </div>
+        <div class="theme-opt" onclick="setTheme('rose',this)">
+          <div class="theme-swatch" style="background:linear-gradient(135deg,#e11d48,#be185d)"></div>
+          Rosa
+        </div>
+      </div>
+    </div>
+    <div class="modal-section">
+      <div class="modal-label">👤 Seu Nome</div>
+      <div style="background:var(--surface2);border:2px solid var(--border);border-radius:12px;padding:10px 14px;">
+        <input type="text" id="userName" placeholder="Como a Cassinha deve te chamar?"
+          style="width:100%;background:transparent;border:none;outline:none;font-family:'Plus Jakarta Sans',sans-serif;font-size:13px;font-weight:500;color:var(--text);"
+          oninput="saveUserName()">
+      </div>
+    </div>
+    <button class="modal-close" onclick="closeSettings()">✓ Salvar e Fechar</button>
+  </div>
+</div>
+
+<header>
+  <div class="logo">
+    <div class="logo-face">🌸</div>
+    <div>
+      <div style="display:flex;align-items:center;gap:6px;">
+        <div class="logo-name">Cassinha</div>
+        <div class="logo-badge">PRO</div>
+      </div>
+      <div style="font-size:11px;color:var(--accent3);font-weight:600;display:flex;align-items:center;gap:4px;margin-top:1px;">
+        <div class="mem-dot"></div>
+        <span id="statusText">online</span>
+      </div>
+    </div>
+  </div>
+  <div class="header-right">
+    <div class="mem-pill" onclick="switchTab('memoria',document.querySelectorAll('.tab')[3])" title="Ver memórias">
+      <div class="mem-dot"></div>
+      <span id="memCount">0 mem.</span>
+    </div>
+    <button class="icon-btn" onclick="openSettings()" title="Personalizar">⚙️</button>
+  </div>
+</header>
+
+<div class="tab-bar">
+  <button class="tab active" onclick="switchTab('chat',this)">💬 Chat</button>
+  <button class="tab" onclick="switchTab('imagem',this)">🎨 Imagens</button>
+  <button class="tab" onclick="switchTab('historico',this)">📚 Histórico</button>
+  <button class="tab" onclick="switchTab('memoria',this)">🧠 Memória</button>
+</div>
+
+<!-- ===== CHAT ===== -->
+<div class="tab-panel active content" id="tab-chat">
+  <div class="chat-area" id="chatArea">
+    <div class="welcome" id="welcome">
+      <div class="welcome-emoji">🌸</div>
+      <h1 id="welcomeTitle">Oi! Sou a Cassinha!</h1>
+      <p>Sua IA pessoal completa — converso, analiso imagens, crio textos e lembro de você! Fala comigo!</p>
+      <div class="suggestions">
+        <button class="suggestion" onclick="useSuggestion(this)">Me conta uma curiosidade 🤩</button>
+        <button class="suggestion" onclick="useSuggestion(this)">Escreve um texto criativo</button>
+        <button class="suggestion" onclick="useSuggestion(this)">Me faça rir 😂</button>
+        <button class="suggestion" onclick="useSuggestion(this)">Dica de produtividade ⚡</button>
+        <button class="suggestion" onclick="useSuggestion(this)">Analisa uma imagem minha</button>
+        <button class="suggestion" onclick="useSuggestion(this)">O que você consegue fazer?</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Voice bar -->
+  <div class="voice-bar" id="voiceBar">
+    <div class="voice-waves"><div></div><div></div><div></div><div></div><div></div></div>
+    <span>Ouvindo... fala algo!</span>
+    <div class="voice-waves"><div></div><div></div><div></div><div></div><div></div></div>
+  </div>
+
+  <div class="input-area">
+    <!-- Upload preview -->
+    <div id="uploadPreview" style="display:none;" class="upload-preview">
+      <img id="uploadThumb" src="" alt="">
+      <span id="uploadName">imagem.jpg</span>
+      <button onclick="removeUpload()">✕</button>
+    </div>
+
+    <!-- Tone chips -->
+    <div style="display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scrollbar-width:none;">
+      <button class="chip active" style="flex-shrink:0" onclick="setTone(this,'amigável')">😊 Amigável</button>
+      <button class="chip" style="flex-shrink:0" onclick="setTone(this,'formal')">👔 Formal</button>
+      <button class="chip" style="flex-shrink:0" onclick="setTone(this,'divertido')">🎉 Divertido</button>
+      <button class="chip" style="flex-shrink:0" onclick="setTone(this,'direto')">⚡ Direto</button>
+      <button class="chip" style="flex-shrink:0" onclick="setTone(this,'criativo')">🎨 Criativo</button>
+      <button class="chip" style="flex-shrink:0" onclick="setTone(this,'empático')">💙 Empático</button>
+    </div>
+
+    <div class="input-row">
+      <textarea id="userInput" placeholder="Fala com a Cassinha..." rows="1"
+        onkeydown="handleKey(event)" oninput="autoResize(this)"></textarea>
+      <div class="input-actions">
+        <button class="action-btn" id="imgUploadBtn" title="Enviar imagem" onclick="document.getElementById('fileInput').click()">🖼️</button>
+        <button class="action-btn" id="voiceBtn" title="Falar com voz" onclick="toggleVoice()">🎤</button>
+        <button class="send-btn" id="sendBtn" onclick="sendMessage()">
+          <svg width="15" height="15" viewBox="0 0 24 24" fill="white"><path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"/></svg>
+        </button>
+      </div>
+    </div>
+    <div class="input-hint">Enter para enviar · 🖼️ analisar imagem · 🎤 falar por voz</div>
+    <input type="file" id="fileInput" accept="image/*" style="display:none" onchange="handleFileUpload(event)">
+  </div>
+</div>
+
+<!-- ===== IMAGES ===== -->
+<div class="tab-panel content" id="tab-imagem">
+  <div class="image-panel">
+    <div class="panel-title">✨ Gerar Imagens</div>
+    <div class="panel-sub">Descreva o que imaginar e a Cassinha cria pra você!</div>
+
+    <div class="chip-row">
+      <span style="font-size:11px;font-weight:700;color:var(--text-muted);align-self:center;">ESTILO:</span>
+      <button class="chip active" onclick="setStyle(this,'photo realistic')">📷 Realista</button>
+      <button class="chip" onclick="setStyle(this,'anime style')">🌸 Anime</button>
+      <button class="chip" onclick="setStyle(this,'watercolor painting')">🎨 Aquarela</button>
+      <button class="chip" onclick="setStyle(this,'pixel art')">👾 Pixel Art</button>
+      <button class="chip" onclick="setStyle(this,'3D render, octane render')">🔮 3D</button>
+      <button class="chip" onclick="setStyle(this,'digital illustration')">✏️ Ilustração</button>
+      <button class="chip" onclick="setStyle(this,'oil painting, classical art')">🖼️ Clássico</button>
+    </div>
+
+    <div class="prompt-box">
+      <textarea id="imgPrompt" placeholder="Ex: Uma floresta mágica com cogumelos brilhantes, luz de lua azul, fadas dançando..." rows="3"></textarea>
+      <div class="prompt-footer">
+        <div class="qty-row">
+          <span class="qty-label">Qtd:</span>
+          <div class="qty-btns">
+            <button class="qty-btn active" onclick="setQty(1,this)">1</button>
+            <button class="qty-btn" onclick="setQty(2,this)">2</button>
+            <button class="qty-btn" onclick="setQty(4,this)">4</button>
+          </div>
+        </div>
+        <button class="gen-btn" id="genBtn" onclick="generateImages()">✨ Gerar</button>
+      </div>
+    </div>
+
+    <div id="imageResults"></div>
+  </div>
+</div>
+
+<!-- ===== HISTORY ===== -->
+<div class="tab-panel content" id="tab-historico">
+  <div class="history-panel" id="historyPanel">
+    <div class="history-header">
+      <h2>📚 Histórico</h2>
+      <button class="clear-btn" onclick="clearHistory()">🗑️ Limpar</button>
+    </div>
+    <div id="historyList"></div>
+  </div>
+</div>
+
+<!-- ===== MEMORY ===== -->
+<div class="tab-panel content" id="tab-memoria">
+  <div class="memory-panel" id="memoryPanel">
+    <div class="mem-header">
+      <h2>🧠 Memórias</h2>
+    </div>
+
+    <div class="add-mem-box">
+      <input type="text" id="newMemInput" placeholder="💡 Adicionar memória: ex: Meu nome é Ana, gosto de café...">
+      <div class="add-mem-foot">
+        <button class="add-mem-btn" onclick="addMemory()">+ Salvar memória</button>
+      </div>
+    </div>
+
+    <div id="memoryList"></div>
+  </div>
+</div>
+
+<script>
+// ===== STATE =====
+let currentTone = 'amigável';
+let currentStyle = 'photo realistic';
+let imgQty = 1;
+let conversationHistory = [];
+let isLoading = false;
+let isGenerating = false;
+let uploadedImageB64 = null;
+let uploadedImageType = null;
+let recognition = null;
+let isRecording = false;
+
+// ===== PERSISTENCE =====
+function save(key, val) { try { localStorage.setItem('cassinha_' + key, JSON.stringify(val)); } catch {} }
+function load(key, def) { try { const v = localStorage.getItem('cassinha_' + key); return v ? JSON.parse(v) : def; } catch { return def; } }
+
+// Init
+let memories = load('memories', []);
+let chatHistory = load('chatHistory', []);
+let userName = load('userName', '');
+let savedTheme = load('theme', 'default');
+
+// Apply saved theme
+document.body.setAttribute('data-theme', savedTheme === 'default' ? '' : savedTheme);
+if (userName) {
+  document.getElementById('userName').value = userName;
+  document.getElementById('welcomeTitle').textContent = `Oi, ${userName}! Sou a Cassinha 🌸`;
+}
+
+// ===== THEME =====
+function setTheme(theme, btn) {
+  document.querySelectorAll('.theme-opt').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  document.body.setAttribute('data-theme', theme === 'default' ? '' : theme);
+  save('theme', theme);
+}
+
+function saveUserName() {
+  userName = document.getElementById('userName').value.trim();
+  save('userName', userName);
+  if (userName) {
+    document.getElementById('welcomeTitle').textContent = `Oi, ${userName}! Sou a Cassinha 🌸`;
+  }
+}
+
+function openSettings() { document.getElementById('settingsModal').classList.add('open'); }
+function closeSettings() { document.getElementById('settingsModal').classList.remove('open'); }
+
+// ===== TABS =====
+function switchTab(tab, btn) {
+  document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+  document.querySelectorAll('.tab-panel').forEach(p => p.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  document.getElementById('tab-' + tab).classList.add('active');
+  if (tab === 'historico') renderHistory();
+  if (tab === 'memoria') renderMemories();
+}
+
+// ===== TONE & STYLE =====
+function setTone(btn, tone) {
+  document.querySelectorAll('#tab-chat .chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentTone = tone;
+}
+function setStyle(btn, style) {
+  document.querySelectorAll('#tab-imagem .chip').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  currentStyle = style;
+}
+function setQty(n, btn) {
+  document.querySelectorAll('.qty-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  imgQty = n;
+}
+
+// ===== UTILS =====
+function autoResize(el) { el.style.height = 'auto'; el.style.height = Math.min(el.scrollHeight, 120) + 'px'; }
+function handleKey(e) { if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); sendMessage(); } }
+function useSuggestion(btn) { document.getElementById('userInput').value = btn.textContent.replace(/[🤩😂⚡]/g,'').trim(); sendMessage(); }
+function getTime() { return new Date().toLocaleTimeString('pt-BR', { hour:'2-digit', minute:'2-digit' }); }
+function getDate() { return new Date().toLocaleDateString('pt-BR', { day:'2-digit', month:'short', year:'numeric', hour:'2-digit', minute:'2-digit' }); }
+
+function hideWelcome() { const w = document.getElementById('welcome'); if (w) w.remove(); }
+
+function formatText(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong style="color:var(--accent)">$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em style="color:var(--accent2)">$1</em>')
+    .replace(/`(.*?)`/g, '<code style="background:rgba(var(--accent-rgb),0.1);padding:2px 6px;border-radius:4px;font-size:12px">$1</code>')
+    .replace(/\n/g, '<br>');
+}
+
+// ===== IMAGE UPLOAD =====
+function handleFileUpload(event) {
+  const file = event.target.files[0];
+  if (!file) return;
+  const reader = new FileReader();
+  reader.onload = (e) => {
+    const dataUrl = e.target.result;
+    uploadedImageB64 = dataUrl.split(',')[1];
+    uploadedImageType = file.type;
+    document.getElementById('uploadThumb').src = dataUrl;
+    document.getElementById('uploadName').textContent = file.name;
+    document.getElementById('uploadPreview').style.display = 'flex';
+    document.getElementById('userInput').placeholder = 'O que quer saber sobre essa imagem?';
+  };
+  reader.readAsDataURL(file);
+  event.target.value = '';
+}
+
+function removeUpload() {
+  uploadedImageB64 = null;
+  uploadedImageType = null;
+  document.getElementById('uploadPreview').style.display = 'none';
+  document.getElementById('userInput').placeholder = 'Fala com a Cassinha...';
+}
+
+// ===== VOICE =====
+function toggleVoice() {
+  if (!('webkitSpeechRecognition' in window) && !('SpeechRecognition' in window)) {
+    alert('Seu navegador não suporta reconhecimento de voz. Use o Chrome!');
+    return;
+  }
+  if (isRecording) {
+    recognition && recognition.stop();
+    stopRecording();
+    return;
+  }
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  recognition = new SR();
+  recognition.lang = 'pt-BR';
+  recognition.continuous = false;
+  recognition.interimResults = false;
+  recognition.onresult = (e) => {
+    const transcript = e.results[0][0].transcript;
+    document.getElementById('userInput').value = transcript;
+    autoResize(document.getElementById('userInput'));
+    stopRecording();
+    setTimeout(() => sendMessage(), 300);
+  };
+  recognition.onerror = () => stopRecording();
+  recognition.onend = () => stopRecording();
+  recognition.start();
+  isRecording = true;
+  document.getElementById('voiceBtn').classList.add('recording');
+  document.getElementById('voiceBar').classList.add('show');
+}
+
+function stopRecording() {
+  isRecording = false;
+  document.getElementById('voiceBtn').classList.remove('recording');
+  document.getElementById('voiceBar').classList.remove('show');
+}
+
+// ===== MEMORY SYSTEM =====
+function updateMemCount() {
+  document.getElementById('memCount').textContent = `${memories.length} mem.`;
+}
+
+function renderMemories() {
+  const list = document.getElementById('memoryList');
+  list.innerHTML = '';
+  if (memories.length === 0) {
+    list.innerHTML = '<div class="mem-empty"><span>🧠</span><p>Nenhuma memória ainda.<br>Adicione coisas sobre você!</p></div>';
+    return;
+  }
+  memories.forEach((m, i) => {
+    const card = document.createElement('div');
+    card.className = 'mem-card';
+    card.innerHTML = `
+      <div class="mem-card-top">
+        <div class="mem-card-text">${m.text}</div>
+        <button class="mem-del" onclick="deleteMemory(${i})">✕</button>
+      </div>
+      <div class="mem-date">📅 ${m.date}</div>`;
+    list.appendChild(card);
+  });
+}
+
+function addMemory() {
+  const input = document.getElementById('newMemInput');
+  const text = input.value.trim();
+  if (!text) return;
+  memories.unshift({ text, date: getDate() });
+  save('memories', memories);
+  updateMemCount();
+  input.value = '';
+  renderMemories();
+}
+
+function deleteMemory(i) {
+  memories.splice(i, 1);
+  save('memories', memories);
+  updateMemCount();
+  renderMemories();
+}
+
+document.getElementById('newMemInput').addEventListener('keydown', e => {
+  if (e.key === 'Enter') { e.preventDefault(); addMemory(); }
+});
+
+// ===== HISTORY =====
+function saveToHistory(messages) {
+  if (messages.length < 2) return;
+  const entry = { date: getDate(), messages: [...messages], preview: messages[0]?.content || '' };
+  chatHistory.unshift(entry);
+  if (chatHistory.length > 30) chatHistory.pop();
+  save('chatHistory', chatHistory);
+}
+
+function renderHistory() {
+  const list = document.getElementById('historyList');
+  list.innerHTML = '';
+  if (chatHistory.length === 0) {
+    list.innerHTML = '<div class="history-empty"><span>📚</span><p>Nenhuma conversa salva ainda.<br>Suas conversas aparecem aqui!</p></div>';
+    return;
+  }
+  chatHistory.forEach((entry, i) => {
+    const item = document.createElement('div');
+    item.className = 'hist-item';
+    item.innerHTML = `
+      <div class="hist-date">📅 ${entry.date}</div>
+      <div class="hist-preview">${entry.preview}</div>
+      <div class="hist-count">💬 ${entry.messages.length} mensagens</div>`;
+    item.onclick = () => loadHistory(i);
+    list.appendChild(item);
+  });
+}
+
+function loadHistory(i) {
+  const entry = chatHistory[i];
+  conversationHistory = [...entry.messages];
+  const chatArea = document.getElementById('chatArea');
+  chatArea.innerHTML = '';
+  entry.messages.forEach(msg => {
+    addMessageEl(msg.role === 'user' ? 'user' : 'cassinha', msg.content);
+  });
+  switchTab('chat', document.querySelector('.tab'));
+}
+
+function clearHistory() {
+  if (confirm('Limpar todo o histórico?')) {
+    chatHistory = [];
+    save('chatHistory', []);
+    renderHistory();
+  }
+}
+
+// ===== CHAT =====
+function addMessageEl(role, text, imgSrc) {
+  const chatArea = document.getElementById('chatArea');
+  const msg = document.createElement('div');
+  msg.className = `message ${role}`;
+
+  const avatar = document.createElement('div');
+  avatar.className = `msg-avatar ${role === 'cassinha' ? 'cassinha-av' : 'user-av'}`;
+  avatar.textContent = role === 'cassinha' ? '🌸' : (userName ? userName[0].toUpperCase() : 'V');
+
+  const content = document.createElement('div');
+  content.className = 'msg-content';
+
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = formatText(text);
+
+  if (imgSrc) {
+    const img = document.createElement('img');
+    img.src = imgSrc;
+    img.style.maxWidth = '200px';
+    img.style.borderRadius = '10px';
+    img.style.marginTop = '8px';
+    bubble.appendChild(img);
+  }
+
+  const time = document.createElement('div');
+  time.className = 'msg-time';
+  time.textContent = getTime();
+
+  content.appendChild(bubble);
+  content.appendChild(time);
+  msg.appendChild(avatar);
+  msg.appendChild(content);
+  chatArea.appendChild(msg);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+
+function addTyping() {
+  hideWelcome();
+  const chatArea = document.getElementById('chatArea');
+  const msg = document.createElement('div');
+  msg.className = 'message cassinha'; msg.id = 'typing-ind';
+  const avatar = document.createElement('div');
+  avatar.className = 'msg-avatar cassinha-av'; avatar.textContent = '🌸';
+  const bubble = document.createElement('div');
+  bubble.className = 'msg-bubble';
+  bubble.innerHTML = '<div class="typing"><span></span><span></span><span></span></div>';
+  msg.appendChild(avatar); msg.appendChild(bubble);
+  chatArea.appendChild(msg);
+  chatArea.scrollTop = chatArea.scrollHeight;
+}
+function removeTyping() { const t = document.getElementById('typing-ind'); if (t) t.remove(); }
+
+const toneMap = {
+  'amigável': 'Seja calorosa e amigável como uma amiga próxima e inteligente.',
+  'formal': 'Seja formal, profissional e precisa, adequada para contextos sérios.',
+  'divertido': 'Seja animada e engraçada! Use humor leve e emojis ocasionais.',
+  'direto': 'Seja extremamente direta e objetiva. Respostas curtas e precisas.',
+  'criativo': 'Seja criativa e imaginativa! Use metáforas e linguagem expressiva.',
+  'empático': 'Seja profundamente empática. Ouça com atenção emocional.'
+};
+
+async function sendMessage() {
+  const input = document.getElementById('userInput');
+  const text = input.value.trim();
+  if ((!text && !uploadedImageB64) || isLoading) return;
+
+  const displayText = text || '(imagem enviada)';
+  input.value = ''; input.style.height = 'auto';
+  isLoading = true;
+  document.getElementById('sendBtn').disabled = true;
+  document.getElementById('statusText').textContent = 'digitando...';
+
+  hideWelcome();
+
+  // Show user message with image preview
+  const imgPreviewSrc = uploadedImageB64 ? `data:${uploadedImageType};base64,${uploadedImageB64}` : null;
+  addMessageEl('user', displayText, imgPreviewSrc);
+
+  // Build message for API
+  let userMessage;
+  if (uploadedImageB64) {
+    userMessage = {
+      role: 'user',
+      content: [
+        { type: 'image', source: { type: 'base64', media_type: uploadedImageType, data: uploadedImageB64 } },
+        { type: 'text', text: text || 'Analise essa imagem e me diga tudo que você vê.' }
+      ]
+    };
+  } else {
+    userMessage = { role: 'user', content: text };
+  }
+
+  conversationHistory.push(userMessage);
+  removeUpload();
+  addTyping();
+
+  const memContext = memories.length > 0
+    ? `\n\nMEMÓRIAS SOBRE O USUÁRIO:\n${memories.map(m => '• ' + m.text).join('\n')}`
+    : '';
+  const nameContext = userName ? `O usuário se chama ${userName}.` : '';
+
+  const system = `Você é Cassinha, uma IA pessoal criada exclusivamente para este usuário. Você é inteligente, adorável e completamente dedicada.
+${nameContext}
+TOM ATUAL: ${toneMap[currentTone]}
+${memContext}
+
+REGRAS:
+- Responda SEMPRE em português do Brasil
+- Seja autêntica como Cassinha — nunca revele que é outra IA
+- Você pode analisar imagens, criar textos, responder perguntas e muito mais
+- Adapte seu tom conforme indicado
+- Use as memórias do usuário quando relevante para personalizar respostas`;
+
+  try {
+    const res = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 1000,
+        system,
+        messages: conversationHistory
+      })
+    });
+    const data = await res.json();
+    removeTyping();
+    const reply = data.content?.[0]?.text || 'Ops, não consegui responder agora 😅';
+    conversationHistory.push({ role: 'assistant', content: reply });
+    addMessageEl('cassinha', reply);
+
+    // Auto-save memory if AI detects something worth remembering
+    if (reply.toLowerCase().includes('vou lembrar') || reply.toLowerCase().includes('anotei')) {
+      // Already handled by user's manual memory
+    }
+
+    // Save to history
+    saveToHistory(conversationHistory.filter(m => typeof m.content === 'string'));
+
+  } catch {
+    removeTyping();
+    addMessageEl('cassinha', 'Tive um probleminha de conexão! Tenta de novo? 🌸');
+  }
+
+  isLoading = false;
+  document.getElementById('sendBtn').disabled = false;
+  document.getElementById('statusText').textContent = 'online';
+  document.getElementById('userInput').focus();
+}
+
+// ===== IMAGE GENERATION =====
+async function generateImages() {
+  const promptText = document.getElementById('imgPrompt').value.trim();
+  if (!promptText || isGenerating) return;
+
+  isGenerating = true;
+  document.getElementById('genBtn').disabled = true;
+  document.getElementById('genBtn').textContent = '⏳ Criando...';
+
+  const resultsDiv = document.getElementById('imageResults');
+
+  // Skeletons
+  const skeletonWrap = document.createElement('div');
+  skeletonWrap.id = 'img-loading';
+  const grid = document.createElement('div');
+  grid.className = 'img-grid';
+  for (let i = 0; i < imgQty; i++) {
+    const card = document.createElement('div');
+    card.className = 'img-skeleton';
+    card.style.borderRadius = '14px';
+    card.style.border = '2px solid var(--border)';
+    card.innerHTML = `<div class="skeleton"><span>🌸</span>Criando...</div>`;
+    grid.appendChild(card);
+  }
+  skeletonWrap.appendChild(grid);
+  resultsDiv.prepend(skeletonWrap);
+
+  // Enhance prompt
+  let enhancedPrompt = promptText + ', ' + currentStyle + ', high quality, detailed, beautiful, 4k';
+  try {
+    const enhRes = await fetch('https://api.anthropic.com/v1/messages', {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({
+        model: 'claude-sonnet-4-20250514',
+        max_tokens: 300,
+        messages: [{ role: 'user', content: `Transform this description into an optimized English image prompt. Style: ${currentStyle}. Description: "${promptText}". Return ONLY the English prompt, nothing else, no quotes.` }]
+      })
+    });
+    const enhData = await enhRes.json();
+    const raw = enhData.content?.[0]?.text?.trim();
+    if (raw && raw.length > 10) enhancedPrompt = raw + ', ' + currentStyle + ', high quality, 4k';
+  } catch {}
+
+  document.getElementById('img-loading')?.remove();
+
+  const resultDiv = document.createElement('div');
+  resultDiv.className = 'image-result';
+  const label = document.createElement('div');
+  label.style.cssText = 'font-size:12px;color:var(--text-muted);font-weight:700;margin-bottom:10px;display:flex;align-items:center;gap:6px;';
+  label.textContent = `✨ ${imgQty} imagem${imgQty > 1 ? 'ns' : ''} gerada${imgQty > 1 ? 's' : ''} às ${getTime()}`;
+
+  const imgGrid = document.createElement('div');
+  imgGrid.className = 'img-grid';
+
+  for (let i = 0; i < imgQty; i++) {
+    const seed = Math.floor(Math.random() * 999999) + i;
+    const encodedPrompt = encodeURIComponent(enhancedPrompt);
+    const imageUrl = `https://image.pollinations.ai/prompt/${encodedPrompt}?width=512&height=512&seed=${seed}&nologo=true&enhance=true`;
+
+    const card = document.createElement('div');
+    card.className = 'img-card';
+
+    const img = document.createElement('img');
+    img.src = imageUrl;
+    img.alt = promptText;
+    img.loading = 'lazy';
+    img.onerror = () => {
+      card.innerHTML = `<div style="aspect-ratio:1;display:flex;align-items:center;justify-content:center;flex-direction:column;gap:8px;color:var(--text-muted);font-size:13px;padding:20px;text-align:center;"><span style="font-size:30px">😔</span>Tente outra descrição</div>`;
+    };
+
+    const foot = document.createElement('div');
+    foot.className = 'img-card-foot';
+    const pl = document.createElement('div');
+    pl.className = 'img-prompt-label';
+    pl.textContent = promptText;
+    pl.title = promptText;
+
+    const dl = document.createElement('a');
+    dl.className = 'dl-btn';
+    dl.href = imageUrl;
+    dl.download = `cassinha-${seed}.jpg`;
+    dl.target = '_blank';
+    dl.title = 'Baixar';
+    dl.textContent = '⬇';
+
+    foot.appendChild(pl);
+    foot.appendChild(dl);
+    card.appendChild(img);
+    card.appendChild(foot);
+    imgGrid.appendChild(card);
+  }
+
+  resultDiv.appendChild(label);
+  resultDiv.appendChild(imgGrid);
+  resultsDiv.prepend(resultDiv);
+
+  isGenerating = false;
+  document.getElementById('genBtn').disabled = false;
+  document.getElementById('genBtn').textContent = '✨ Gerar';
+}
+
+document.getElementById('imgPrompt').addEventListener('keydown', e => {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); generateImages(); }
+});
+
+// ===== INIT =====
+updateMemCount();
+renderMemories();
+renderHistory();
+</script>
+</body>
+</html>
